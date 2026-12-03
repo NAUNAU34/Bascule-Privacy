@@ -5,7 +5,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from texts_a import T as A
 from texts_b import T as B
 from texts_c import T as C
+from texts_pgs import P
 T = {**A, **B, **C}
+for _l, (_h, _p, _d) in P.items():
+    T[_l].update(h_pgs=_h, pgs=_p, date=_d)
 ORDER = ["fr","en","es","pt_BR","de","it","ru","tr","pl","id","vi","th","hi","ar","ja","ko","zh_CN","zh_TW"]
 HTML_LANG = {"pt_BR":"pt-BR","zh_CN":"zh-Hans","zh_TW":"zh-Hant"}
 i18n = sys.argv[1]
@@ -29,6 +32,7 @@ def sec(lang):
           f'<h2>{t["h3"]}</h2>', f'<p>{t["ads_intro"]}</p>', f'<ul><li>{t["li_adid"]}</li><li>{t["li_ip"]}</li><li>{t["li_loc"]}</li></ul>',
           f'<p>{t["google"]} {LINKS}</p>', f'<p>{t["consent"].format(**lab)}</p>', f'<p>{t["adid"]}</p>', f'<p>{t["rewarded"]}</p>',
           f'<h2>{t["h4"]}</h2>', f'<p>{t["purchases"]}</p>', f'<p>{t["noads"]}</p>',
+          f'<h2>{t["h_pgs"]}</h2>', f'<p>{t["pgs"]}</p>',
           f'<h2>{t["h5"]}</h2>', f'<p>{t["children"]}</p>',
           f'<h2>{t["h6"]}</h2>', f'<p>{t["rights"]} {MAIL}</p>',
           f'<h2>{t["h7"]}</h2>', f'<p>{t["changes"]}</p>', '</section>']
