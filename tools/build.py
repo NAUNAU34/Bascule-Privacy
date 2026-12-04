@@ -16,6 +16,9 @@ for _l, (_old, _new, _h2, _del, _hp, _cloud) in C.items():
 from texts_version import V
 for _l, (_hv, _v) in V.items():
     T[_l].update(h_version=_hv, version=_v)
+from texts_features import F, DATE
+for _l, (_hf, _f) in F.items():
+    T[_l].update(h_features=_hf, features=_f, date=DATE[_l])
 ORDER = ["fr","en","es","pt_BR","de","it","ru","tr","pl","id","vi","th","hi","ar","ja","ko","zh_CN","zh_TW"]
 HTML_LANG = {"pt_BR":"pt-BR","zh_CN":"zh-Hans","zh_TW":"zh-Hant"}
 i18n = sys.argv[1]
@@ -41,6 +44,7 @@ def sec(lang):
           f'<h2>{t["h4"]}</h2>', f'<p>{t["purchases"]}</p>', f'<p>{t["noads"]}</p>',
           f'<h2>{t["h_pgs"]}</h2>', f'<p>{t["pgs"]}</p>', f'<p>{t["cloud"]}</p>',
           f'<h2>{t["h_version"]}</h2>', f'<p>{t["version"]}</p>',
+          f'<h2>{t["h_features"]}</h2>', f'<p>{t["features"]}</p>',
           f'<h2>{t["h5"]}</h2>', f'<p>{t["children"]}</p>',
           f'<h2>{t["h6"]}</h2>', f'<p>{t["rights"]} {MAIL}</p>',
           f'<h2>{t["h7"]}</h2>', f'<p>{t["changes"]}</p>', '</section>']
